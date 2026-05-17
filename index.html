@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chimra PixelCraft Studio | Wedding & Events Photography</title>
+<meta name="description" content="Chimra PixelCraft Studio — Pakistan's premier wedding and events photography studio by Muntazir Ali Chimra. Based in Islamabad, serving all of Pakistan.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ RESET & ROOT ============ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold:       #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark:  #8b6914;
+    --gold-dim:   rgba(201,168,76,0.15);
+    --black:      #09090b;
+    --black2:     #111113;
+    --black3:     #18181b;
+    --black4:     #27272a;
+    --black5:     #3f3f46;
+    --white:      #faf7f2;
+    --white2:     #e4ddd0;
+    --gray:       #a1a1aa;
+    --gray2:      #71717a;
+    --serif:      'Playfair Display', Georgia, serif;
+    --sans:       'Montserrat', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--serif); background: var(--black); color: var(--white); overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; }
+  button { font-family: var(--sans); cursor: pointer; border: none; background: none; }
+  select, input, textarea { font-family: var(--sans); }
+
+  /* ============ SCROLLBAR ============ */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); }
+
+  /* ============ NAVIGATION ============ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(9,9,11,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-dark);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 48px; height: 72px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,0.6); }
+  .logo { display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+  .logo-main { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--gold); letter-spacing: 1.5px; }
+  .logo-sub  { font-family: var(--sans); font-size: 9px; color: var(--gray); letter-spacing: 5px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a {
+    font-family: var(--sans); color: var(--white2); font-size: 11px;
+    letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer;
+    transition: color 0.3s; position: relative; padding-bottom: 2px;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+  .nav-book {
+    background: var(--gold) !important; color: var(--black) !important;
+    padding: 10px 22px !important; border-radius: 1px; font-weight: 600 !important;
+    letter-spacing: 2px !important;
+  }
+  .nav-book::after { display: none !important; }
+  .nav-book:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* ============ PAGE SYSTEM ============ */
+  .page { display: none; min-height: 100vh; padding-top: 72px; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ============ UTILITIES ============ */
+  .section { padding: 90px 60px; }
+  .section-title { text-align: center; margin-bottom: 56px; }
+  .section-tag  { font-family: var(--sans); font-size: 10px; letter-spacing: 6px; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+  .section-heading { font-family: var(--serif); font-size: 42px; color: var(--white); font-weight: 700; margin-bottom: 18px; }
+  .section-line { width: 50px; height: 1px; background: var(--gold); margin: 0 auto; }
+  .gold-line { width: 40px; height: 2px; background: var(--gold); margin-bottom: 22px; }
+  .btn {
+    display: inline-block; font-family: var(--sans); font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase; cursor: pointer;
+    padding: 15px 42px; transition: all 0.3s; border: 1px solid var(--gold);
+    color: var(--gold); background: transparent;
+  }
+  .btn:hover { background: var(--gold); color: var(--black); }
+  .btn-solid { background: var(--gold); color: var(--black); }
+  .btn-solid:hover { background: var(--gold-light); color: var(--black); }
+
+  /* ============ HOME — HERO ============ */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-panels {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: repeat(3,1fr);
+  }
+  .hero-panel {
+    background-size: cover; background-position: center;
+    filter: brightness(0.35) sepia(0.3);
+    transition: filter 0.6s;
+  }
+  .hero-panel:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1583939411023-14783179e581?w=800'); }
+  .hero-panel:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800'); }
+  .hero-panel:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800'); }
+  .hero-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(9,9,11,0.7) 100%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 20px; }
+  .hero-eyebrow { font-family: var(--sans); font-size: 10px; letter-spacing: 7px; color: var(--gold); text-transform: uppercase; margin-bottom: 24px; }
+  .hero-title { font-family: var(--serif); font-size: 72px; font-weight: 700; color: var(--white); line-height: 1.08; margin-bottom: 8px; }
+  .hero-title em { font-style: italic; color: var(--gold); display: block; }
+  .hero-sub { font-family: var(--sans); font-size: 12px; letter-spacing: 4px; color: var(--gray); text-transform: uppercase; margin-bottom: 36px; }
+  .hero-divider { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 36px; }
+  .hero-desc { font-family: var(--sans); font-size: 15px; color: var(--white2); max-width: 520px; margin: 0 auto 50px; line-height: 1.9; font-weight: 300; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 2;
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  .scroll-hint span { font-family: var(--sans); font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  .scroll-hint-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ============ HOME — STATS ============ */
+  .stats-bar {
+    background: var(--black2); border-top: 1px solid var(--gold-dark); border-bottom: 1px solid var(--gold-dark);
+    padding: 36px 80px; display: flex; justify-content: space-around; text-align: center;
+  }
+  .stat-num { font-family: var(--serif); font-size: 40px; color: var(--gold); font-weight: 700; }
+  .stat-label { font-family: var(--sans); font-size: 10px; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; margin-top: 6px; }
+
+  /* ============ HOME — SERVICES ============ */
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 50px; }
+  .service-card {
+    background: var(--black2); padding: 44px 32px; text-align: center;
+    border: 1px solid transparent; transition: all 0.35s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background: var(--gold); transform: scaleX(0); transition: transform 0.35s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { border-color: var(--gold-dark); background: var(--black3); }
+  .service-icon { font-size: 38px; color: var(--gold); margin-bottom: 22px; }
+  .service-card h3 { font-family: var(--serif); font-size: 20px; color: var(--white); margin-bottom: 14px; }
+  .service-card p { font-family: var(--sans); font-size: 13px; color: var(--gray); line-height: 1.8; font-weight: 300; }
+
+  /* ============ HOME — TESTIMONIALS ============ */
+  .testimonials { padding: 90px 60px; background: var(--black2); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 56px; }
+  .testi-card {
+    background: var(--black); padding: 38px 32px;
+    border: 1px solid var(--black4); border-top: 2px solid var(--gold);
+  }
+  .testi-quote { font-family: var(--serif); font-size: 48px; color: var(--gold); line-height: 1; margin-bottom: 16px; }
+  .testi-text { font-family: var(--sans); font-size: 13px; color: var(--gray); line-height: 1.85; margin-bottom: 28px; font-weight: 300; }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--gold-dark); display: flex; align-items: center; justify-content: center;
+    font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--black); flex-shrink: 0;
+  }
+  .testi-name { font-family: var(--serif); font-size: 15px; color: var(--white); }
+  .testi-event { font-family: var(--sans); font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
+
+  /* ============ HOME — CTA ============ */
+  .cta-banner {
+    padding: 90px 60px; text-align: center;
+    border-top: 1px solid var(--gold-dark); border-bottom: 1px solid var(--gold-dark);
+    background: var(--black);
+  }
+  .cta-banner h2 { font-family: var(--serif); font-size: 46px; color: var(--white); margin: 16px 0 20px; }
+  .cta-banner p { font-family: var(--sans); font-size: 14px; color: var(--gray); margin-bottom: 44px; font-weight: 300; }
+
+  /* ============ ABOUT ============ */
+  .about-top { padding: 60px 60px 20px; text-align: center; }
+  .about-split {
+    padding: 60px 60px 80px;
+    background: var(--black2);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-main { width: 100%; height: 460px; object-fit: cover; filter: sepia(10%) brightness(0.9); }
+  .about-img-accent {
+    position: absolute; bottom: -24px; right: -24px;
+    width: 190px; height: 190px; object-fit: cover;
+    border: 5px solid var(--black2); filter: sepia(10%);
+  }
+  .about-text h2 { font-family: var(--serif); font-size: 38px; color: var(--white); margin-bottom: 6px; }
+  .about-role { font-family: var(--sans); font-size: 11px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 22px; }
+  .about-text p { font-family: var(--sans); font-size: 13px; color: var(--gray); line-height: 1.9; margin-bottom: 16px; font-weight: 300; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 26px 0 36px; }
+  .skill-item { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 13px; color: var(--white2); }
+  .skill-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* Locations */
+  .locations { padding: 80px 60px; background: var(--black); }
+  .locations-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 50px; }
+  .loc-card { position: relative; overflow: hidden; border-radius: 1px; cursor: pointer; }
+  .loc-card img { width: 100%; height: 290px; object-fit: cover; transition: transform 0.55s; filter: sepia(20%) brightness(0.8); }
+  .loc-card:hover img { transform: scale(1.07); filter: sepia(0%) brightness(1); }
+  .loc-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 22px; background: linear-gradient(transparent, rgba(9,9,11,0.9)); }
+  .loc-info h3 { font-family: var(--serif); color: var(--gold); font-size: 20px; margin-bottom: 4px; }
+  .loc-info p { font-family: var(--sans); font-size: 10px; color: var(--white2); letter-spacing: 2.5px; text-transform: uppercase; }
+
+  /* Why Us */
+  .why-us { padding: 80px 60px; background: var(--black2); }
+  .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; margin-top: 56px; }
+  .why-item { text-align: center; padding: 30px 16px; }
+  .why-icon { font-size: 34px; color: var(--gold); display: block; margin-bottom: 16px; }
+  .why-item h3 { font-family: var(--serif); color: var(--white); font-size: 18px; margin-bottom: 10px; }
+  .why-item p { font-family: var(--sans); font-size: 13px; color: var(--gray); line-height: 1.75; font-weight: 300; }
+
+  /* ============ GALLERY ============ */
+  .gallery-header { padding: 60px 60px 0; text-align: center; }
+  .gallery-filter { display: flex; gap: 12px; justify-content: center; padding: 40px 60px 16px; flex-wrap: wrap; }
+  .filter-btn {
+    font-family: var(--sans); background: transparent;
+    border: 1px solid var(--black5); color: var(--gray2);
+    padding: 9px 24px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 4px; padding: 16px 40px 70px;
+  }
+  .g-item { position: relative; overflow: hidden; aspect-ratio: 1; cursor: pointer; }
+  .g-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s; filter: sepia(8%) brightness(0.9); }
+  .g-item:hover img { transform: scale(1.07); filter: sepia(0%) brightness(1.05); }
+  .g-overlay {
+    position: absolute; inset: 0; background: rgba(9,9,11,0.55);
+    opacity: 0; transition: opacity 0.35s;
+    display: flex; align-items: flex-end; padding: 22px;
+  }
+  .g-item:hover .g-overlay { opacity: 1; }
+  .g-label-line { width: 28px; height: 1px; background: var(--gold); margin-bottom: 8px; }
+  .g-label { font-family: var(--sans); font-size: 11px; letter-spacing: 2px; color: var(--white); text-transform: uppercase; }
+
+  /* ============ PACKAGES ============ */
+  .packages-top { padding: 60px 60px 0; text-align: center; }
+  .packages-desc { font-family: var(--sans); font-size: 14px; color: var(--gray); max-width: 580px; margin: 18px auto 0; line-height: 1.9; font-weight: 300; }
+  .packages-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; padding: 50px 60px 0; }
+  .pkg-card {
+    background: var(--black2); padding: 52px 36px 44px; text-align: center;
+    border: 1px solid transparent; transition: border-color 0.35s; position: relative;
+  }
+  .pkg-card.featured { background: var(--black3); border-color: var(--gold); }
+  .pkg-card:hover { border-color: var(--gold-dark); }
+  .pkg-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--black);
+    font-family: var(--sans); font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 22px; font-weight: 600; white-space: nowrap;
+  }
+  .pkg-name { font-family: var(--sans); font-size: 10px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 22px; }
+  .pkg-price { font-family: var(--serif); font-size: 48px; color: var(--white); font-weight: 700; }
+  .pkg-currency { font-family: var(--sans); font-size: 18px; color: var(--gold); }
+  .pkg-period { font-family: var(--sans); font-size: 12px; color: var(--gray); margin: 8px 0 30px; }
+  .pkg-divider { width: 40px; height: 1px; background: var(--gold-dark); margin: 0 auto 30px; }
+  .pkg-features { list-style: none; text-align: left; }
+  .pkg-features li {
+    font-family: var(--sans); font-size: 13px; color: var(--white2);
+    padding: 10px 0; border-bottom: 1px solid var(--black4);
+    display: flex; align-items: center; gap: 10px; font-weight: 300;
+  }
+  .pkg-features li i { color: var(--gold); font-size: 15px; flex-shrink: 0; }
+  .pkg-features li.no { color: var(--gray2); }
+  .pkg-features li.no i { color: var(--gray2); }
+  .pkg-btn { margin-top: 36px; width: 100%; padding: 15px; }
+
+  /* Addons */
+  .addons { padding: 60px 60px 90px; text-align: center; background: var(--black); }
+  .addons h3 { font-family: var(--serif); color: var(--white); font-size: 28px; margin-bottom: 44px; }
+  .addons-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; max-width: 940px; margin: 0 auto; }
+  .addon-card {
+    border: 1px solid var(--black4); padding: 28px 18px; text-align: center;
+    transition: border-color 0.3s;
+  }
+  .addon-card:hover { border-color: var(--gold-dark); }
+  .addon-card i { font-size: 28px; color: var(--gold); display: block; margin-bottom: 12px; }
+  .addon-card p { font-family: var(--serif); font-size: 14px; color: var(--white); margin-bottom: 6px; }
+  .addon-price { font-family: var(--sans); font-size: 12px; color: var(--gold); }
+
+  /* ============ CONTACT ============ */
+  .contact-top { padding: 60px 60px 0; text-align: center; }
+  .contact-body { padding: 60px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; }
+  .contact-info h2 { font-family: var(--serif); font-size: 36px; color: var(--white); margin-bottom: 20px; }
+  .contact-info > p { font-family: var(--sans); font-size: 13px; color: var(--gray); line-height: 1.9; margin-bottom: 44px; font-weight: 300; }
+  .c-detail { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
+  .c-icon {
+    width: 46px; height: 46px; border: 1px solid var(--gold-dark);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 19px; flex-shrink: 0;
+  }
+  .c-detail-text h4 { font-family: var(--sans); font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 5px; }
+  .c-detail-text p { font-family: var(--sans); font-size: 14px; color: var(--white2); font-weight: 300; }
+  .c-social { display: flex; gap: 14px; margin-top: 44px; }
+  .c-social a {
+    width: 42px; height: 42px; border: 1px solid var(--black5);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray2); font-size: 18px; transition: all 0.3s;
+  }
+  .c-social a:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+  /* Form */
+  .contact-form { background: var(--black2); padding: 52px; border: 1px solid var(--black4); }
+  .form-group { margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-label { font-family: var(--sans); font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 10px; }
+  .form-control {
+    width: 100%; background: var(--black3); border: 1px solid var(--black5);
+    color: var(--white); padding: 13px 16px; font-size: 13px; outline: none;
+    transition: border-color 0.3s; border-radius: 0; -webkit-appearance: none;
+  }
+  .form-control:focus { border-color: var(--gold); }
+  .form-control::placeholder { color: var(--gray2); }
+  textarea.form-control { resize: vertical; min-height: 120px; }
+  .form-control option { background: var(--black3); color: var(--white); }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: var(--black); border: none;
+    padding: 16px; font-family: var(--sans); font-size: 11px; letter-spacing: 3.5px;
+    text-transform: uppercase; font-weight: 700; cursor: pointer; transition: background 0.3s;
+    margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+  .success-banner {
+    display: none; margin-top: 16px; padding: 14px 20px;
+    background: var(--gold-dim); border: 1px solid var(--gold-dark);
+    color: var(--gold); font-family: var(--sans); font-size: 12px;
+    letter-spacing: 1.5px; text-align: center;
+  }
+
+  /* Map placeholder */
+  .map-area { padding: 0 60px 80px; }
+  .map-box {
+    height: 300px; background: var(--black2); border: 1px solid var(--black4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px;
+  }
+  .map-box i { font-size: 44px; color: var(--gold-dark); }
+  .map-box p { font-family: var(--sans); font-size: 13px; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; }
+
+  /* ============ FOOTER ============ */
+  footer { background: var(--black2); border-top: 1px solid var(--gold-dark); padding: 70px 60px 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; padding-bottom: 56px; }
+  .footer-logo { font-family: var(--serif); font-size: 20px; color: var(--gold); font-weight: 700; margin-bottom: 16px; }
+  .footer-about-text { font-family: var(--sans); font-size: 13px; color: var(--gray); line-height: 1.85; font-weight: 300; }
+  .footer-col h4 { font-family: var(--sans); font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 22px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a { font-family: var(--sans); font-size: 13px; color: var(--gray2); cursor: pointer; transition: color 0.3s; font-weight: 300; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid var(--black4); padding: 28px 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-family: var(--sans); font-size: 12px; color: var(--gray2); }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ============ LIGHTBOX ============ */
+  .lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(9,9,11,0.97);
+    z-index: 9999; align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 88vw; max-height: 88vh; object-fit: contain; box-shadow: 0 0 60px rgba(0,0,0,0.8); }
+  .lb-close {
+    position: absolute; top: 22px; right: 30px;
+    background: none; border: none; color: var(--white); font-size: 32px; cursor: pointer; opacity: 0.7; transition: opacity 0.2s;
+  }
+  .lb-close:hover { opacity: 1; }
+  .lb-caption {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    font-family: var(--sans); font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; white-space: nowrap;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 20px; }
+    .hero-title { font-size: 48px; }
+    .section, .testimonials, .locations, .why-us, .addons, .map-area { padding-left: 24px; padding-right: 24px; }
+    .services-grid, .testimonials-grid, .packages-grid { grid-template-columns: 1fr; }
+    .about-split { grid-template-columns: 1fr; gap: 40px; }
+    .contact-body { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .gallery-grid { padding-left: 16px; padding-right: 16px; }
+    .stats-bar { padding: 30px 24px; gap: 20px; flex-wrap: wrap; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .addons-grid { grid-template-columns: 1fr 1fr; }
+    .locations-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .packages-grid { padding: 40px 24px 0; }
+  }
+  @media (max-width: 600px) {
+    .hero-title { font-size: 36px; }
+    nav { flex-wrap: wrap; height: auto; padding: 12px 16px; }
+    .nav-links { gap: 12px; font-size: 10px; flex-wrap: wrap; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .g-item.wide { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav id="mainNav">
+  <div class="logo" onclick="showPage('home',null)">
+    <div class="logo-main">Chimra PixelCraft</div>
+    <div class="logo-sub">Photography Studio</div>
+  </div>
+  <ul class="nav-links">
+    <li><a class="active" onclick="showPage('home',this)">Home</a></li>
+    <li><a onclick="showPage('about',this)">About</a></li>
+    <li><a onclick="showPage('gallery',this)">Gallery</a></li>
+    <li><a onclick="showPage('packages',this)">Packages</a></li>
+    <li><a onclick="showPage('contact',this)" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ========================================================== -->
+<!--                        HOME PAGE                           -->
+<!-- ========================================================== -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-panels">
+      <div class="hero-panel" style="background-image:url('https://images.unsplash.com/photo-1583939411023-14783179e581?w=800')"></div>
+      <div class="hero-panel" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800')"></div>
+      <div class="hero-panel" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800')"></div>
+    </div>
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Muntazir Ali Chimra</p>
+      <h1 class="hero-title">Capturing Life's<em>Golden Moments</em></h1>
+      <p class="hero-sub">Wedding &amp; Events Photography &nbsp;·&nbsp; Pakistan</p>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">From the majestic peaks of Gilgit to the vibrant streets of Islamabad, we preserve your most precious memories in timeless frames.</p>
+      <div class="hero-btns">
+        <button class="btn btn-solid" onclick="showPage('gallery',null)">View Portfolio</button>
+        <button class="btn" onclick="showPage('contact',null)">Book a Session</button>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div><div class="stat-num">500+</div><div class="stat-label">Weddings Captured</div></div>
+    <div><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+    <div><div class="stat-num">15+</div><div class="stat-label">Cities Covered</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Client Satisfaction</div></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section">
+    <div class="section-title">
+      <p class="section-tag">What We Offer</p>
+      <h2 class="section-heading">Our Specializations</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-heart"></i></div>
+        <h3>Wedding Photography</h3>
+        <p>Complete wedding coverage from Nikkah to Walima. Traditional Pakistani wedding rituals beautifully documented with artistry and precision.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-confetti"></i></div>
+        <h3>Event Photography</h3>
+        <p>Corporate events, mehndi nights, engagement ceremonies, and family gatherings — every significant moment preserved forever.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-camera"></i></div>
+        <h3>Pre-Wedding Shoots</h3>
+        <p>Romantic pre-wedding sessions across the stunning landscapes of Islamabad, Rawalpindi, and the breathtaking valleys of Gilgit.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-video"></i></div>
+        <h3>Videography</h3>
+        <p>Cinematic wedding films and event highlight reels that tell your unique love story with emotion and elegance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-palette"></i></div>
+        <h3>Photo Editing</h3>
+        <p>Professional post-production with our signature dark-elegant editing style, color grading, and album design services.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-album"></i></div>
+        <h3>Premium Albums</h3>
+        <p>Handcrafted luxury wedding albums and digital galleries delivered within 30 days of your special event.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-title">
+      <p class="section-tag">Client Love</p>
+      <h2 class="section-heading">What Our Clients Say</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Muntazir captured every single moment of our Nikkah so beautifully. The photos are absolutely stunning — we're still in awe of the quality. Highly recommended!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">FA</div>
+          <div><div class="testi-name">Fatima &amp; Ahmed</div><div class="testi-event">Islamabad Wedding</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Our pre-wedding shoot in Gilgit was a dream. Chimra PixelCraft knew exactly how to use the mountain backdrop. The photos are our most prized possession.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SR</div>
+          <div><div class="testi-name">Sara &amp; Raza</div><div class="testi-event">Gilgit Pre-Wedding</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Professional, creative, and so easy to work with. The mehndi night photos were beyond our expectations. Every family member wants copies of every shot!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ZK</div>
+          <div><div class="testi-name">Zara &amp; Kamran</div><div class="testi-event">Rawalpindi Wedding</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <p class="section-tag">Limited Dates Available</p>
+    <h2>Your Story Deserves to Be Told</h2>
+    <p>Book your wedding date today — we only accept limited bookings to ensure full attention to every client.</p>
+    <button class="btn btn-solid" onclick="showPage('contact',null)">Reserve Your Date</button>
+  </section>
+</div>
+
+<!-- ========================================================== -->
+<!--                       ABOUT PAGE                           -->
+<!-- ========================================================== -->
+<div id="about" class="page">
+  <div class="about-top">
+    <p class="section-tag">Our Story</p>
+    <h2 class="section-heading" style="font-size:48px;">About Chimra PixelCraft Studio</h2>
+    <div class="section-line" style="margin:20px auto;"></div>
+  </div>
+
+  <div class="about-split">
+    <div class="about-img-wrap">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1607462109225-6b64ae2dd3cb?w=700" alt="Muntazir Ali Chimra photographer at work">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=400" alt="Camera detail">
+    </div>
+    <div class="about-text">
+      <div class="gold-line"></div>
+      <h2>Muntazir Ali Chimra</h2>
+      <p class="about-role">Founder &amp; Lead Photographer</p>
+      <p>With over 8 years of professional experience, I have dedicated my craft to capturing the most treasured moments of Pakistani weddings and cultural celebrations. Based between Islamabad and Rawalpindi, my work takes me across the country — from the ancient bazaars of the old city to the breathtaking mountains of Gilgit-Baltistan.</p>
+      <p>At Chimra PixelCraft Studio, we believe every wedding tells a unique story. Our approach blends traditional documentary photography with contemporary artistic style, ensuring your memories are preserved with both authenticity and beauty.</p>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div>Wedding Photography</div>
+        <div class="skill-item"><div class="skill-dot"></div>Cultural Documentation</div>
+        <div class="skill-item"><div class="skill-dot"></div>Portrait Photography</div>
+        <div class="skill-item"><div class="skill-dot"></div>Cinematic Videography</div>
+        <div class="skill-item"><div class="skill-dot"></div>Adobe Lightroom Expert</div>
+        <div class="skill-item"><div class="skill-dot"></div>Drone Aerial Shots</div>
+      </div>
+      <button class="btn btn-solid" onclick="showPage('contact',null)">Work With Me</button>
+    </div>
+  </div>
+
+  <!-- Locations -->
+  <section class="locations">
+    <div class="section-title">
+      <p class="section-tag">Our Locations</p>
+      <h2 class="section-heading">Where We Shoot</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="locations-grid">
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=700" alt="Gilgit-Baltistan mountains">
+        <div class="loc-info"><h3>Gilgit-Baltistan</h3><p>Mountains &middot; Valleys &middot; Hunza</p></div>
+      </div>
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1567881991803-34cdaf9b9c7b?w=700" alt="Islamabad">
+        <div class="loc-info"><h3>Islamabad</h3><p>Capital &middot; Margalla &middot; F-7</p></div>
+      </div>
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1580414057403-c5f451f30e1c?w=700" alt="Rawalpindi">
+        <div class="loc-info"><h3>Rawalpindi</h3><p>Old City &middot; Saddar &middot; Murree Road</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="why-us">
+    <div class="section-title">
+      <p class="section-tag">Why Us</p>
+      <h2 class="section-heading">The Chimra Difference</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <i class="ti ti-award why-icon"></i>
+        <h3>Award Winning</h3>
+        <p>Recognized among the top wedding photographers in Pakistan.</p>
+      </div>
+      <div class="why-item">
+        <i class="ti ti-clock why-icon"></i>
+        <h3>30-Day Delivery</h3>
+        <p>Edited photos and highlight reel delivered within 30 days.</p>
+      </div>
+      <div class="why-item">
+        <i class="ti ti-shield-check why-icon"></i>
+        <h3>100% Satisfaction</h3>
+        <p>We don't rest until you're completely happy with your photos.</p>
+      </div>
+      <div class="why-item">
+        <i class="ti ti-users why-icon"></i>
+        <h3>Dedicated Team</h3>
+        <p>A full team of photographers, videographers and editors.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================================== -->
+<!--                      GALLERY PAGE                          -->
+<!-- ========================================================== -->
+<div id="gallery" class="page">
+  <div class="gallery-header">
+    <p class="section-tag">Our Work</p>
+    <h2 class="section-heading" style="font-size:48px;">Photography Portfolio</h2>
+    <div class="section-line" style="margin:20px auto;"></div>
+  </div>
+
+  <div class="gallery-filter">
+    <button class="filter-btn active" onclick="filterGallery('all',this)">All Work</button>
+    <button class="filter-btn" onclick="filterGallery('wedding',this)">Weddings</button>
+    <button class="filter-btn" onclick="filterGallery('mehndi',this)">Mehndi Night</button>
+    <button class="filter-btn" onclick="filterGallery('gilgit',this)">Gilgit</button>
+    <button class="filter-btn" onclick="filterGallery('islamabad',this)">Islamabad</button>
+    <button class="filter-btn" onclick="filterGallery('rawalpindi',this)">Rawalpindi</button>
+    <button class="filter-btn" onclick="filterGallery('culture',this)">Pakistani Culture</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="g-item wide" data-cat="wedding" onclick="openLightbox('https://images.unsplash.com/photo-1583939411023-14783179e581?w=1400','Pakistani Wedding — Islamabad')">
+      <img src="https://images.unsplash.com/photo-1583939411023-14783179e581?w=900" alt="Pakistani Wedding Islamabad">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Pakistani Wedding · Islamabad</div></div></div>
+    </div>
+    <div class="g-item" data-cat="wedding" onclick="openLightbox('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200','Bridal Portrait')">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600" alt="Bridal Portrait">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Bridal Portrait</div></div></div>
+    </div>
+    <div class="g-item" data-cat="mehndi" onclick="openLightbox('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200','Mehndi Night')">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Mehndi Night">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Mehndi Night</div></div></div>
+    </div>
+    <div class="g-item" data-cat="culture" onclick="openLightbox('https://images.unsplash.com/photo-1596524430615-b46475ddff6e?w=1200','Pakistani Culture')">
+      <img src="https://images.unsplash.com/photo-1596524430615-b46475ddff6e?w=600" alt="Pakistani Culture">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Pakistani Culture</div></div></div>
+    </div>
+    <div class="g-item wide" data-cat="gilgit" onclick="openLightbox('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=1400','Gilgit-Baltistan Mountains')">
+      <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=900" alt="Gilgit Mountains">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Gilgit-Baltistan · Mountains</div></div></div>
+    </div>
+    <div class="g-item" data-cat="gilgit" onclick="openLightbox('https://images.unsplash.com/photo-1630835553767-0e7d3d8e7e1d?w=1200','Hunza Valley')">
+      <img src="https://images.unsplash.com/photo-1630835553767-0e7d3d8e7e1d?w=600" alt="Hunza Valley">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Hunza Valley · Gilgit</div></div></div>
+    </div>
+    <div class="g-item" data-cat="islamabad" onclick="openLightbox('https://images.unsplash.com/photo-1567881991803-34cdaf9b9c7b?w=1200','Islamabad — Faisal Mosque')">
+      <img src="https://images.unsplash.com/photo-1567881991803-34cdaf9b9c7b?w=600" alt="Islamabad Faisal Mosque">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Islamabad · Faisal Mosque</div></div></div>
+    </div>
+    <div class="g-item" data-cat="islamabad" onclick="openLightbox('https://images.unsplash.com/photo-1590069261209-f8e9b8642343?w=1200','Margalla Hills Islamabad')">
+      <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?w=600" alt="Margalla Hills">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Margalla Hills · Islamabad</div></div></div>
+    </div>
+    <div class="g-item wide" data-cat="wedding" onclick="openLightbox('https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1400','Wedding Couple')">
+      <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=900" alt="Wedding Couple">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Wedding Couple · Islamabad</div></div></div>
+    </div>
+    <div class="g-item" data-cat="rawalpindi" onclick="openLightbox('https://images.unsplash.com/photo-1580414057403-c5f451f30e1c?w=1200','Rawalpindi Old City')">
+      <img src="https://images.unsplash.com/photo-1580414057403-c5f451f30e1c?w=600" alt="Rawalpindi">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Rawalpindi · Old City</div></div></div>
+    </div>
+    <div class="g-item" data-cat="culture" onclick="openLightbox('https://images.unsplash.com/photo-1625988515031-8e3940cc4a16?w=1200','Pakistani Bride')">
+      <img src="https://images.unsplash.com/photo-1625988515031-8e3940cc4a16?w=600" alt="Pakistani Bride">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Pakistani Bride · Culture</div></div></div>
+    </div>
+    <div class="g-item" data-cat="mehndi" onclick="openLightbox('https://images.unsplash.com/photo-1600431521340-491eca880813?w=1200','Mehndi Art')">
+      <img src="https://images.unsplash.com/photo-1600431521340-491eca880813?w=600" alt="Mehndi Hands">
+      <div class="g-overlay"><div><div class="g-label-line"></div><div class="g-label">Mehndi Art · Tradition</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================== -->
+<!--                     PACKAGES PAGE                          -->
+<!-- ========================================================== -->
+<div id="packages" class="page">
+  <div class="packages-top">
+    <p class="section-tag">Investment</p>
+    <h2 class="section-heading" style="font-size:48px;">Wedding Packages</h2>
+    <div class="section-line" style="margin:20px auto;"></div>
+    <p class="packages-desc">Transparent pricing with no hidden fees. Every package includes our signature dark-elegant editing style.</p>
+  </div>
+
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <div class="pkg-name">Silver</div>
+      <div class="pkg-price"><span class="pkg-currency">PKR </span>45,000</div>
+      <div class="pkg-period">Single Day Coverage</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li><i class="ti ti-check"></i>1 Photographer</li>
+        <li><i class="ti ti-check"></i>8 Hours Coverage</li>
+        <li><i class="ti ti-check"></i>300 Edited Photos</li>
+        <li><i class="ti ti-check"></i>Online Gallery</li>
+        <li><i class="ti ti-check"></i>USB Drive Delivery</li>
+        <li class="no"><i class="ti ti-x"></i>Videography</li>
+        <li class="no"><i class="ti ti-x"></i>Premium Album</li>
+        <li class="no"><i class="ti ti-x"></i>Drone Coverage</li>
+      </ul>
+      <button class="btn packages-btn" style="width:100%;margin-top:36px;padding:15px;" onclick="showPage('contact',null)">Book Silver</button>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Gold</div>
+      <div class="pkg-price"><span class="pkg-currency">PKR </span>85,000</div>
+      <div class="pkg-period">2-Day Full Coverage</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li><i class="ti ti-check"></i>2 Photographers</li>
+        <li><i class="ti ti-check"></i>Full 2-Day Coverage</li>
+        <li><i class="ti ti-check"></i>600 Edited Photos</li>
+        <li><i class="ti ti-check"></i>Online Gallery</li>
+        <li><i class="ti ti-check"></i>USB Drive Delivery</li>
+        <li><i class="ti ti-check"></i>Highlight Reel Video</li>
+        <li><i class="ti ti-check"></i>Premium Album</li>
+        <li class="no"><i class="ti ti-x"></i>Drone Coverage</li>
+      </ul>
+      <button class="btn btn-solid" style="width:100%;margin-top:36px;padding:15px;" onclick="showPage('contact',null)">Book Gold</button>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Diamond</div>
+      <div class="pkg-price"><span class="pkg-currency">PKR </span>145,000</div>
+      <div class="pkg-period">Complete Wedding Suite</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li><i class="ti ti-check"></i>3 Photographers</li>
+        <li><i class="ti ti-check"></i>Full Wedding Coverage</li>
+        <li><i class="ti ti-check"></i>1000+ Edited Photos</li>
+        <li><i class="ti ti-check"></i>Online Gallery</li>
+        <li><i class="ti ti-check"></i>USB + Cloud Delivery</li>
+        <li><i class="ti ti-check"></i>Cinematic Wedding Film</li>
+        <li><i class="ti ti-check"></i>Luxury Album + Prints</li>
+        <li><i class="ti ti-check"></i>Drone Aerial Coverage</li>
+      </ul>
+      <button class="btn" style="width:100%;margin-top:36px;padding:15px;" onclick="showPage('contact',null)">Book Diamond</button>
+    </div>
+  </div>
+
+  <div class="addons">
+    <p class="section-tag" style="margin-bottom:10px;">Customize Your Package</p>
+    <h3>Add-On Services</h3>
+    <div class="addons-grid">
+      <div class="addon-card"><i class="ti ti-drone"></i><p>Drone Shots</p><div class="addon-price">+ PKR 15,000</div></div>
+      <div class="addon-card"><i class="ti ti-photo-album"></i><p>Extra Album</p><div class="addon-price">+ PKR 12,000</div></div>
+      <div class="addon-card"><i class="ti ti-camera-selfie"></i><p>Pre-Wedding Shoot</p><div class="addon-price">+ PKR 20,000</div></div>
+      <div class="addon-card"><i class="ti ti-user-circle"></i><p>Second Shooter</p><div class="addon-price">+ PKR 18,000</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================== -->
+<!--                      CONTACT PAGE                          -->
+<!-- ========================================================== -->
+<div id="contact" class="page">
+  <div class="contact-top">
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-heading" style="font-size:48px;">Book Your Session</h2>
+    <div class="section-line" style="margin:20px auto;"></div>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-info">
+      <div class="gold-line"></div>
+      <h2>Let's Create Something Beautiful</h2>
+      <p>Ready to book your wedding or event? Reach out and let's discuss your vision. I personally respond to every inquiry within 24 hours.</p>
+
+      <div class="c-detail">
+        <div class="c-icon"><i class="ti ti-phone"></i></div>
+        <div class="c-detail-text"><h4>Phone / WhatsApp</h4><p>0135-5457945</p></div>
+      </div>
+      <div class="c-detail">
+        <div class="c-icon"><i class="ti ti-mail"></i></div>
+        <div class="c-detail-text"><h4>Email</h4><p>muntaziraly686@gmail.com</p></div>
+      </div>
+      <div class="c-detail">
+        <div class="c-icon"><i class="ti ti-map-pin"></i></div>
+        <div class="c-detail-text"><h4>Based In</h4><p>Islamabad / Rawalpindi, Pakistan</p></div>
+      </div>
+      <div class="c-detail">
+        <div class="c-icon"><i class="ti ti-clock"></i></div>
+        <div class="c-detail-text"><h4>Studio Hours</h4><p>Mon – Sat &nbsp; 10:00 AM – 7:00 PM</p></div>
+      </div>
+
+      <div class="c-social">
+        <a href="#" title="Instagram"><i class="ti ti-brand-instagram"></i></a>
+        <a href="#" title="Facebook"><i class="ti ti-brand-facebook"></i></a>
+        <a href="#" title="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+        <a href="#" title="YouTube"><i class="ti ti-brand-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-control" type="text" placeholder="Full Name" id="fname">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-control" type="tel" placeholder="03XX-XXXXXXX" id="fphone">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-control" type="email" placeholder="your@email.com" id="femail">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Event Type</label>
+          <select class="form-control" id="ftype">
+            <option value="">Select Event</option>
+            <option>Wedding (Nikkah)</option>
+            <option>Barat</option>
+            <option>Walima</option>
+            <option>Mehndi Night</option>
+            <option>Engagement</option>
+            <option>Pre-Wedding Shoot</option>
+            <option>Full Wedding Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Event Date</label>
+          <input class="form-control" type="date" id="fdate">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Event Location</label>
+        <input class="form-control" type="text" placeholder="City / Venue Name" id="flocation">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Message</label>
+        <textarea class="form-control" placeholder="Tell us about your wedding vision, guest count, special requests..." id="fmessage"></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit()">
+        Send Inquiry &nbsp;<i class="ti ti-send" style="font-size:16px;"></i>
+      </button>
+      <div class="success-banner" id="successMsg">
+        <i class="ti ti-circle-check"></i> &nbsp; Thank you! We'll respond within 24 hours.
+      </div>
+    </div>
+  </div>
+
+  <div class="map-area">
+    <div class="map-box">
+      <i class="ti ti-map-pin"></i>
+      <p>Islamabad / Rawalpindi</p>
+      <p style="font-family:var(--sans);font-size:11px;color:var(--gray2);letter-spacing:2px;">Serving all of Pakistan</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Chimra PixelCraft Studio</div>
+      <p class="footer-about-text">Pakistan's trusted wedding and event photography studio. Based in Islamabad, serving weddings across the country — from Karachi to Gilgit-Baltistan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home',null)">Home</a></li>
+        <li><a onclick="showPage('about',null)">About</a></li>
+        <li><a onclick="showPage('gallery',null)">Gallery</a></li>
+        <li><a onclick="showPage('packages',null)">Packages</a></li>
+        <li><a onclick="showPage('contact',null)">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a>Wedding Photography</a></li>
+        <li><a>Mehndi Night</a></li>
+        <li><a>Event Coverage</a></li>
+        <li><a>Videography</a></li>
+        <li><a>Photo Albums</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a>0135-5457945</a></li>
+        <li><a>muntaziraly686@gmail.com</a></li>
+        <li><a>Islamabad, Pakistan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 <span>Chimra PixelCraft Studio</span>. All Rights Reserved.</p>
+    <p>Made with <span>&#9829;</span> in Pakistan by Muntazir Ali Chimra</p>
+  </div>
+</footer>
+
+<!-- ========== LIGHTBOX ========== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()"><i class="ti ti-x"></i></button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+  /* ----- Page Navigation ----- */
+  function showPage(id, linkEl) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (linkEl) linkEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ----- Navbar scroll effect ----- */
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ----- Gallery Filter ----- */
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#galleryGrid .g-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  /* ----- Lightbox ----- */
+  function openLightbox(src, caption) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCaption').textContent = caption;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ----- Contact Form ----- */
+  function handleSubmit() {
+    const name  = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    if (!name || !phone || !email) {
+      alert('Please fill in your name, phone, and email to submit.');
+      return;
+    }
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    ['fname','fphone','femail','fmessage','fdate','flocation'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('ftype').value = '';
+    setTimeout(() => { msg.style.display = 'none'; }, 6000);
+  }
+</script>
+
+</body>
+</html>
